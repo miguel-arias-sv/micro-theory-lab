@@ -53,7 +53,7 @@ strange, explains both choices.
 ![The example: each budget line passes above the other observation, so WARP is violated.](../../figures/05-revealed-preference.png){width=65%}
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app tall" src="../../apps/05-revealed-preference/" loading="lazy" title="Revealed preference app"></iframe>
 <p class="app-links"><a href="../../apps/05-revealed-preference/" target="_blank">Open the app full screen</a> <a href="../../apps/05-revealed-preference/edit/" target="_blank">See and edit its code</a></p>
 :::

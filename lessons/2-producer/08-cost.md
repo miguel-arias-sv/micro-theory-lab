@@ -55,7 +55,7 @@ At $y = 4$ both equal 8 (the plant of size 4 is optimal for $y = 4$). At $y = 8$
 ![Constant returns, $w = (1,1)$, plants of size 1, 4 and 9. Left: each short-run cost curve touches the long-run line once. Right: short-run average costs are U-shaped; the long-run average cost is flat at 2.](../../figures/08-cost-curves.png)
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app tall" src="../../apps/08-cost-curves/" loading="lazy" title="Cost curves app"></iframe>
 <p class="app-links"><a href="../../apps/08-cost-curves/" target="_blank">Open the app full screen</a> <a href="../../apps/08-cost-curves/edit/" target="_blank">See and edit its code</a></p>
 :::

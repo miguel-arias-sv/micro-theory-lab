@@ -49,7 +49,7 @@ $x_1 = \tfrac14\cdot16\cdot64 = 256$, $x_2 = \tfrac12\cdot 16\cdot 64/2 = 256$; 
 ![The example. Left: output where $p = MC$; the shaded area is profit. Right: the profit function is convex in $p$ and its slope is supply.](../../figures/09-profit.png)
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app tall" src="../../apps/09-profit/" loading="lazy" title="Profit app"></iframe>
 <p class="app-links"><a href="../../apps/09-profit/" target="_blank">Open the app full screen</a> <a href="../../apps/09-profit/edit/" target="_blank">See and edit its code</a></p>
 :::

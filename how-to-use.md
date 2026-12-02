@@ -3,7 +3,7 @@
 ## In a lecture
 
 - Open a lesson page and use its app full screen (link under each app). It runs in the browser: no installation,
-  no server, no account. The first load takes about 10-20 seconds while the browser loads Python; after that it is instant.
+  no server, no account. Each app takes about 20-30 seconds to start while the browser loads Python; after that, moving a slider redraws the graph in about a second.
 - A good rhythm: state the result, ask the class to **predict** what happens when a coefficient changes, then move the slider.
 - The PDF (download button at the top of the sidebar) has every graph at its default values, for handouts.
 

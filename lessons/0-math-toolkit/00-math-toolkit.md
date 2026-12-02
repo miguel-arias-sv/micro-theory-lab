@@ -54,7 +54,7 @@ the lower end value (quasi-concavity). Push $a + b$ above 1.
 ![Along the segment from (1, 1) to (4, 4), $x_1^{0.8}x_2^{0.8}$ falls below the chord (not concave) but stays above the minimum (quasi-concave).](../../figures/00-segment-test.png){width=85%}
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app" src="../../apps/00-segment-test/" loading="lazy" title="Concave or quasi-concave app"></iframe>
 <p class="app-links"><a href="../../apps/00-segment-test/" target="_blank">Open the app full screen</a> <a href="../../apps/00-segment-test/edit/" target="_blank">See and edit its code</a></p>
 :::

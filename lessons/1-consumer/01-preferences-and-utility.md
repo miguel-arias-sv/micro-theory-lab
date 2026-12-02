@@ -66,7 +66,7 @@ Work with $a x_1^{\rho} + b x_2^{\rho}$ directly.
 ![Indifference map of $u=(x_1^{-1}+x_2^{-1})^{-1}$, a CES utility with $\sigma = 1/2$.](../../figures/01-indifference-maps.png){width=60%}
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app" src="../../apps/01-indifference-maps/" loading="lazy" title="Indifference maps app"></iframe>
 <p class="app-links"><a href="../../apps/01-indifference-maps/" target="_blank">Open the app full screen</a> <a href="../../apps/01-indifference-maps/edit/" target="_blank">See and edit its code</a></p>
 :::

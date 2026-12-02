@@ -51,7 +51,7 @@ make $y = 10$ satisfies $x_2/x_1 = 4/9$ and $\sqrt{x_1x_2} = 10$, so $x = (15, 2
 ![The example: isoquants for $y = 5, 10, 20$ and the cheapest input bundle for $y = 10$.](../../figures/07-isoquants.png){width=65%}
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app" src="../../apps/07-isoquants/" loading="lazy" title="Isoquants app"></iframe>
 <p class="app-links"><a href="../../apps/07-isoquants/" target="_blank">Open the app full screen</a> <a href="../../apps/07-isoquants/edit/" target="_blank">See and edit its code</a></p>
 :::

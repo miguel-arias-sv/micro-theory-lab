@@ -48,7 +48,7 @@ price is exactly the Hicksian demand. Below the graph, a table checks Roy, Sheph
 ![Cobb-Douglas with equal shares at $p=(1,4)$, $y=16$. Left: Marshallian and Hicksian demand for good 1. Right: $e(p,u)$ in $p_1$, tangent slope $x_1^h = 8$.](../../figures/03-demand-curves.png)
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app tall" src="../../apps/03-demand-curves/" loading="lazy" title="Demand curves app"></iframe>
 <p class="app-links"><a href="../../apps/03-demand-curves/" target="_blank">Open the app full screen</a> <a href="../../apps/03-demand-curves/edit/" target="_blank">See and edit its code</a></p>
 :::

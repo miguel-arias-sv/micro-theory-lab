@@ -62,7 +62,7 @@ Numbers: $\rho = \tfrac12$ (so $r=-1$), $p = (1,2)$, $y = 30$ give $x = (20, 5)$
 ![Cobb-Douglas $x_1^{1/4}x_2^{3/4}$ at $p=(1,3)$, $y=40$: the consumer buys $(10,10)$.](../../figures/02-consumer-choice.png){width=75%}
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app" src="../../apps/02-consumer-choice/" loading="lazy" title="Consumer choice app"></iframe>
 <p class="app-links"><a href="../../apps/02-consumer-choice/" target="_blank">Open the app full screen</a> <a href="../../apps/02-consumer-choice/edit/" target="_blank">See and edit its code</a></p>
 :::

@@ -54,7 +54,7 @@ Substitution effect $8 \to 4$, income effect $4 \to 2$, total $-6$.
 ![Quasi-linear utility $2\ln x_1 + x_2$: the whole effect on good 1 is substitution; the income effect is zero.](../../figures/04b-slutsky-quasilinear.png){width=80%}
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app tall" src="../../apps/04-slutsky/" loading="lazy" title="Slutsky decomposition app"></iframe>
 <p class="app-links"><a href="../../apps/04-slutsky/" target="_blank">Open the app full screen</a> <a href="../../apps/04-slutsky/edit/" target="_blank">See and edit its code</a></p>
 :::

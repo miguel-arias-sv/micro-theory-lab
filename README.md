@@ -23,7 +23,7 @@ theorems (Roy, Shephard, Slutsky, Hotelling, Walras) are checked with numbers.
 - **The base needs nothing.** The website runs every app in your browser (Python compiled to WebAssembly):
   no install, no account, no server, nothing sent anywhere.
 - **Everything else is optional.** Colab needs a Google account; a local Jupyter does not. The PDF works offline.
-- **Limits, plainly.** The apps take 10-20 seconds to load the first time. The lessons summarise the book; they do not
+- **Limits, plainly.** The apps take 20-30 seconds to load the first time. The lessons summarise the book; they do not
   replace it. Chapters 6-9 of the book (social choice, games, information, auctions) are not covered yet.
 
 ## What is inside

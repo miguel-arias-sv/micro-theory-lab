@@ -48,7 +48,7 @@ with a root finder (Brent's method). This is the method in `microlab.ExchangeEco
 ![Excess demand for good 1 in the example economy crosses zero three times.](../../figures/12-excess-demand.png){width=75%}
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app" src="../../apps/12-excess-demand/" loading="lazy" title="Excess demand app"></iframe>
 <p class="app-links"><a href="../../apps/12-excess-demand/" target="_blank">Open the app full screen</a> <a href="../../apps/12-excess-demand/edit/" target="_blank">See and edit its code</a></p>
 :::

@@ -43,7 +43,7 @@ $E[w] = 50$, $\ E[u] = -\tfrac12\left(\tfrac{1}{20} + \tfrac{1}{80}\right) = -0.
 ![The example: the certainty equivalent (32) lies well below the expected value (50).](../../figures/06-risk.png){width=75%}
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app" src="../../apps/06-risk/" loading="lazy" title="Risk aversion app"></iframe>
 <p class="app-links"><a href="../../apps/06-risk/" target="_blank">Open the app full screen</a> <a href="../../apps/06-risk/edit/" target="_blank">See and edit its code</a></p>
 :::

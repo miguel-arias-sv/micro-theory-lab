@@ -42,7 +42,7 @@ This is the one-market version of the First Welfare Theorem in Lesson 12.
 ![Ten firms: the short-run price (20) is above minimum average cost (8), so firms profit and entry follows until there are 40 firms.](../../figures/10-industry.png)
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app" src="../../apps/10-industry/" loading="lazy" title="Competitive industry app"></iframe>
 <p class="app-links"><a href="../../apps/10-industry/" target="_blank">Open the app full screen</a> <a href="../../apps/10-industry/edit/" target="_blank">See and edit its code</a></p>
 :::

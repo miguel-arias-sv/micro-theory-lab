@@ -46,7 +46,7 @@ stretch $14.16 \le x_1^1 \le 15.21$, and the equilibrium ($14.5$) is inside it. 
 ![The example. The budget line through the endowment touches both indifference curves at the equilibrium, which lies on the contract curve, inside the core.](../../figures/11-edgeworth.png)
 :::
 
-::: {.content-visible when-format="html"}
+::: {.content-visible when-format="html" .column-page-right}
 <iframe class="app tall" src="../../apps/11-edgeworth/" loading="lazy" title="Edgeworth box app"></iframe>
 <p class="app-links"><a href="../../apps/11-edgeworth/" target="_blank">Open the app full screen</a> <a href="../../apps/11-edgeworth/edit/" target="_blank">See and edit its code</a></p>
 :::

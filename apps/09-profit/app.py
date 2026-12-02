@@ -1,6 +1,6 @@
 from shiny import App, render, ui
 
-from _common import page
+from _common import figure, page
 from microlab import CobbDouglasTech, checks
 from microlab.plots import checks_html, plot_profit
 
@@ -16,7 +16,7 @@ app_ui = page(
         ui.input_slider("w1", "price of input 1, w1", 0.2, 5.0, 1.0, step=0.1),
         ui.input_slider("w2", "price of input 2, w2", 0.2, 5.0, 2.0, step=0.1),
     ],
-    ui.output_plot("fig", height="420px"),
+    ui.output_ui("fig"),
     ui.output_ui("table"),
     book="Jehle & Reny, Section 3.5",
 )
@@ -26,9 +26,9 @@ def server(input, output, session):
     def tech():
         return CobbDouglasTech(input.a(), input.b())
 
-    @render.plot
+    @render.ui
     def fig():
-        return plot_profit(tech(), input.p(), input.w1(), input.w2())
+        return figure(plot_profit(tech(), input.p(), input.w1(), input.w2()))
 
     @render.ui
     def table():

@@ -1,6 +1,6 @@
 from shiny import App, render, ui
 
-from _common import page
+from _common import figure, page
 from microlab import CobbDouglasTech
 from microlab.plots import plot_isoquants
 
@@ -16,15 +16,15 @@ app_ui = page(
         ui.input_slider("w2", "price of input 2, w2", 0.2, 5.0, 1.0, step=0.1),
         ui.input_slider("y", "output target y", 0.5, 20.0, 4.0, step=0.5),
     ],
-    ui.output_plot("fig", height="500px"),
+    ui.output_ui("fig"),
     book="Jehle & Reny, Sections 3.2-3.3",
 )
 
 
 def server(input, output, session):
-    @render.plot
+    @render.ui
     def fig():
-        return plot_isoquants(CobbDouglasTech(input.a(), input.b()), input.w1(), input.w2(), input.y())
+        return figure(plot_isoquants(CobbDouglasTech(input.a(), input.b()), input.w1(), input.w2(), input.y()))
 
 
 app = App(app_ui, server)

@@ -114,7 +114,7 @@ def plot_indifference_map(prefs: Preferences, n=6, xmax=10.0):
     ax.set_xlabel("$x_1$")
     ax.set_ylabel("$x_2$")
     ax.set_title(f"{prefs.name}:  ${prefs.latex()}$")
-    ax.set_aspect("equal")
+    # No forced aspect: Shiny may first render into a zero-width box, which collapses an equal-aspect axes.
     return fig
 
 
@@ -350,7 +350,12 @@ def plot_edgeworth(econ: CobbDouglasExchange, show_core=True):
     p = econ.price()
     (x11, x12), (x21, x22) = econ.allocation(p)
     h = float(np.clip(6.0 * E2 / E1, 3.4, 7.0))
-    fig, ax = _fig(size=(h * E1 / E2 * 0.9 + 3.2 if E1 / E2 < 2.2 else 6.0 + 3.2, h + 0.6))
+    # The legend gets its own panel: a legend outside an equal-aspect axes collapses under tight layout (Shiny).
+    fig, (ax, lax) = plt.subplots(
+        1, 2, figsize=(min(h * E1 / E2, 7.5) + 3.0, h + 0.8), gridspec_kw={"width_ratios": [3, 1.15]},
+        constrained_layout=True,
+    )
+    lax.axis("off")
     ax.add_patch(plt.Rectangle((0, 0), E1, E2, fill=False, ec=INK, lw=1.4))
     a = np.linspace(E1 * 1e-3, E1 * (1 - 1e-3), 400)
     ax.plot(a, econ.contract_curve(a), color=GREEN, lw=1.6, label="contract curve (Pareto set)")
@@ -369,14 +374,15 @@ def plot_edgeworth(econ: CobbDouglasExchange, show_core=True):
     _pt(ax, x11, x12, ORANGE, label=f"equilibrium ({x11:.3g}, {x12:.3g})", size=80)
     ax.set_xlim(0, E1)
     ax.set_ylim(0, E2)
-    ax.set_aspect("equal")
+    # No forced aspect: Shiny may first render into a zero-width box, which collapses an equal-aspect axes.
     ax.grid(False)
     ax.text(0.01 * E1, 0.02 * E2, "O¹", ha="left", va="bottom", color=BLUE, fontweight="bold")
     ax.text(E1, E2, " O²", ha="left", va="bottom", color=PURPLE, fontweight="bold")
     ax.set_xlabel("good 1 for consumer 1 (consumer 2 measures from O², top right)")
     ax.set_ylabel("good 2 for consumer 1")
     ax.set_title("Edgeworth box")
-    ax.legend(loc="center left", bbox_to_anchor=(1.03, 0.5), fontsize=8.5)
+    handles, labels = ax.get_legend_handles_labels()
+    lax.legend(handles, labels, loc="center left", fontsize=8.5)
     return fig
 
 

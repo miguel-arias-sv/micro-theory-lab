@@ -1,6 +1,6 @@
 from shiny import App, render, ui
 
-from _common import page
+from _common import figure, page
 from microlab import revealed_preference_check
 from microlab.plots import plot_warp
 
@@ -21,7 +21,7 @@ app_ui = page(
         ui.input_slider("xb1", "B: x1", 0.0, 10.0, 2.0, step=0.25),
         ui.input_slider("xb2", "B: x2", 0.0, 10.0, 6.0, step=0.25),
     ],
-    ui.output_plot("fig", height="500px"),
+    ui.output_ui("fig"),
     ui.output_ui("table"),
     book="Jehle & Reny, Section 2.3 (revealed preference)",
 )
@@ -31,9 +31,9 @@ def server(input, output, session):
     def args():
         return ((input.pa1(), input.pa2()), (input.xa1(), input.xa2()), (input.pb1(), input.pb2()), (input.xb1(), input.xb2()))
 
-    @render.plot
+    @render.ui
     def fig():
-        return plot_warp(*args())
+        return figure(plot_warp(*args()))
 
     @render.ui
     def table():

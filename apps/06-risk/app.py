@@ -1,6 +1,6 @@
 from shiny import App, render, ui
 
-from _common import page
+from _common import figure, page
 from microlab import CARA, CRRA
 from microlab.plots import plot_risk
 
@@ -17,19 +17,19 @@ app_ui = page(
         ui.input_slider("hi", "high outcome", 1.0, 200.0, 80.0, step=1.0),
         ui.input_slider("prob", "probability of the high outcome", 0.0, 1.0, 0.5, step=0.05),
     ],
-    ui.output_plot("fig", height="460px"),
+    ui.output_ui("fig"),
     book="Jehle & Reny, Section 2.4 (uncertainty)",
 )
 
 
 def server(input, output, session):
-    @render.plot
+    @render.ui
     def fig():
         util = CRRA(input.g()) if input.kind() == "CRRA" else CARA(input.r())
         lo, hi = sorted([input.lo(), input.hi()])
         if lo == hi:
             hi = lo + 1
-        return plot_risk(util, (lo, hi), (1 - input.prob(), input.prob()))
+        return figure(plot_risk(util, (lo, hi), (1 - input.prob(), input.prob())))
 
 
 app = App(app_ui, server)

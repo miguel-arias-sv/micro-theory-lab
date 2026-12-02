@@ -1,6 +1,6 @@
 from shiny import App, render, ui
 
-from _common import family_inputs, page
+from _common import figure, family_inputs, page
 from microlab import make_preferences
 from microlab.plots import plot_indifference_map
 
@@ -10,16 +10,16 @@ app_ui = page(
     "convex curves (bowed toward the origin) mean the consumer likes mixtures. For CES, ρ near 1 gives "
     "near-perfect substitutes and very negative ρ gives near-perfect complements.",
     family_inputs("CES"),
-    ui.output_plot("fig", height="520px"),
+    ui.output_ui("fig"),
     book="Jehle & Reny, Section 1.2 (preferences and utility)",
 )
 
 
 def server(input, output, session):
-    @render.plot
+    @render.ui
     def fig():
         prefs = make_preferences(input.family(), input.a(), input.b(), input.rho())
-        return plot_indifference_map(prefs)
+        return figure(plot_indifference_map(prefs))
 
 
 app = App(app_ui, server)

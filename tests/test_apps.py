@@ -46,3 +46,24 @@ def test_figures_draw(name):
     fig = make_figures.FIGURES[name]()
     assert fig.axes
     plt.close(fig)
+
+
+@pytest.mark.parametrize("name", [
+    "00-segment-test", "01-indifference-maps", "02-consumer-choice", "03-demand-curves", "04-slutsky",
+    "05-revealed-preference", "06-risk", "07-isoquants", "08-cost-curves", "09-profit", "10-industry",
+    "11-edgeworth", "12-excess-demand",
+])
+@pytest.mark.parametrize("size_px", [(300, 560), (420, 440), (520, 500), (900, 560), (1400, 900)])
+def test_figures_render_like_shiny(name, size_px):
+    """Shiny swaps constrained layout for tight layout and resizes to the output box; the PNG must not be empty."""
+    import io
+
+    import make_figures
+
+    fig = make_figures.FIGURES[name]()
+    fig.set_layout_engine("tight")
+    fig.set_size_inches(size_px[0] / 96, size_px[1] / 96)
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=96)
+    plt.close(fig)
+    assert buf.tell() > 5000

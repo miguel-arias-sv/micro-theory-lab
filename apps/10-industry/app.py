@@ -1,6 +1,6 @@
 from shiny import App, render, ui
 
-from _common import page
+from _common import figure, page
 from microlab import CompetitiveIndustry
 from microlab.plots import plot_industry
 
@@ -16,16 +16,16 @@ app_ui = page(
         ui.input_slider("d0", "demand intercept", 50.0, 400.0, 200.0, step=10.0),
         ui.input_slider("d1", "demand slope", 1.0, 20.0, 5.0, step=0.5),
     ],
-    ui.output_plot("fig", height="420px"),
+    ui.output_ui("fig"),
     book="Jehle & Reny, Section 4.1-4.2 (perfect competition)",
 )
 
 
 def server(input, output, session):
-    @render.plot
+    @render.ui
     def fig():
         ind = CompetitiveIndustry(input.F(), input.k(), input.d0(), input.d1())
-        return plot_industry(ind, input.n())
+        return figure(plot_industry(ind, input.n()))
 
 
 app = App(app_ui, server)

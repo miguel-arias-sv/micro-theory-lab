@@ -18,6 +18,24 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 """
 
 
+def figure(fig, alt="graph"):
+    """Show a matplotlib figure as a PNG drawn at its own size and layout (the same as the tested static figures).
+
+    We do not use @render.plot: it resizes the figure to the browser box and switches its layout engine, which can
+    collapse axes on the first render. A fixed-size image that scales with the page is more robust.
+    """
+    import base64
+    import io
+
+    import matplotlib.pyplot as plt
+
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=144, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    data = base64.b64encode(buf.getvalue()).decode("ascii")
+    return ui.img(src=f"data:image/png;base64,{data}", alt=alt, style="width:100%;max-width:980px;height:auto;")
+
+
 def page(title, lede, sidebar, *main, book=""):
     foot = ui.p(
         f"Theory: {book}. " if book else "",

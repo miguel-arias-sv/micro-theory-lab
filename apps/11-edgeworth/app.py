@@ -1,6 +1,6 @@
 from shiny import App, render, ui
 
-from _common import page
+from _common import figure, page
 from microlab import CobbDouglasExchange
 from microlab.plots import plot_edgeworth
 
@@ -17,7 +17,7 @@ app_ui = page(
         ui.input_slider("e21", "consumer 2 owns of good 1", 0.0, 30.0, 3.0, step=0.5),
         ui.input_slider("e22", "consumer 2 owns of good 2", 0.0, 30.0, 6.0, step=0.5),
     ],
-    ui.output_plot("fig", height="560px"),
+    ui.output_ui("fig"),
     ui.output_ui("summary"),
     book="Jehle & Reny, Sections 5.1-5.2",
 )
@@ -29,9 +29,9 @@ def server(input, output, session):
         e12, e22 = max(input.e12(), 0.0), max(input.e22(), 0.01)
         return CobbDouglasExchange((input.a1(), input.a2()), [(e11, e12), (e21, e22)])
 
-    @render.plot
+    @render.ui
     def fig():
-        return plot_edgeworth(econ())
+        return figure(plot_edgeworth(econ()))
 
     @render.ui
     def summary():

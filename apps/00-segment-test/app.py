@@ -1,6 +1,6 @@
 from shiny import App, render, ui
 
-from _common import page
+from _common import figure, page
 from microlab.plots import plot_segment_test
 
 app_ui = page(
@@ -16,15 +16,15 @@ app_ui = page(
         ui.input_slider("xb1", "bundle b: x1", 0.2, 6.0, 4.0, step=0.1),
         ui.input_slider("xb2", "bundle b: x2", 0.2, 6.0, 1.0, step=0.1),
     ],
-    ui.output_plot("fig", height="440px"),
+    ui.output_ui("fig"),
     book="Jehle & Reny, Appendix A1.4 (concave and quasi-concave functions)",
 )
 
 
 def server(input, output, session):
-    @render.plot
+    @render.ui
     def fig():
-        return plot_segment_test(input.a(), input.b(), (input.xa1(), input.xa2()), (input.xb1(), input.xb2()))
+        return figure(plot_segment_test(input.a(), input.b(), (input.xa1(), input.xa2()), (input.xb1(), input.xb2())))
 
 
 app = App(app_ui, server)

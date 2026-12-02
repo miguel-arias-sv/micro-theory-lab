@@ -5,7 +5,7 @@ Good 2 is the numeraire (p2 = 1) throughout, so a price system is just p1.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import numpy as np
 from scipy.optimize import brentq
@@ -57,16 +57,23 @@ class ExchangeEconomy:
         return self.demands(p1, p2)
 
 
-@dataclass
 class CobbDouglasExchange(ExchangeEconomy):
-    """Both consumers Cobb-Douglas: u_i = x1^alpha_i x2^(1-alpha_i). Everything in closed form."""
+    """Both consumers Cobb-Douglas: u_i = x1^alpha_i x2^(1-alpha_i). Everything in closed form.
 
-    alphas: tuple[float, float] = (0.5, 1 / 3)
-    endowments: list[tuple[float, float]] = field(default_factory=lambda: [(18.0, 4.0), (3.0, 6.0)])
-    consumers: list[Preferences] = field(init=False)
+    CobbDouglasExchange(alphas, endowments): alphas first, so positional calls read naturally.
+    """
 
-    def __post_init__(self):
+    def __init__(self, alphas=(0.5, 1 / 3), endowments=None):
+        self.alphas = tuple(float(a) for a in alphas)
+        if endowments is None:
+            endowments = [(18.0, 4.0), (3.0, 6.0)]
+        self.endowments = [tuple(map(float, e)) for e in endowments]
+        if len(self.alphas) != 2 or len(self.endowments) != 2:
+            raise ValueError("two consumers: two alphas and two endowments")
         self.consumers = [CobbDouglas(a) for a in self.alphas]
+
+    def __repr__(self):
+        return f"CobbDouglasExchange(alphas={self.alphas}, endowments={self.endowments})"
 
     def price(self) -> float:
         """Equilibrium p1 with p2 = 1: clear market 1 only (Walras' law does the rest).

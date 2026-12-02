@@ -73,6 +73,13 @@ def test_study_set_3_equilibrium():
     assert np.isclose(econ.equilibria()[0], p, rtol=1e-6)
 
 
+def test_cobb_douglas_exchange_positional_call():
+    """The app and the notebook call CobbDouglasExchange(alphas, endowments) by position."""
+    econ = CobbDouglasExchange((0.5, 1 / 3), [(18, 4), (3, 6)])
+    assert np.isclose(econ.price(), 4 / 11)
+    assert econ.endowments == [(18.0, 4.0), (3.0, 6.0)]
+
+
 @pytest.mark.parametrize("p1", [0.1, 0.7, 3.0, 25.0])
 def test_walras_law_everywhere(p1):
     econ = ExchangeEconomy([CES(-3, 1, 0.5), CES(0.5, 0.3, 1)], [(4, 1), (1, 6)])

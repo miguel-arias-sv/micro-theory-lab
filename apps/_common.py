@@ -1,5 +1,10 @@
 """Shared layout pieces for the micro-theory-lab apps (copied next to each app.py at build time)."""
 
+# Shinylive loads browser packages by scanning the app's top-level files for imports; it does not look inside
+# the bundled microlab package. These imports make sure numpy, scipy and matplotlib are loaded.
+import matplotlib  # noqa: F401
+import numpy  # noqa: F401
+import scipy  # noqa: F401
 from shiny import ui
 
 FAMILIES = ["Cobb-Douglas", "CES", "Perfect substitutes", "Perfect complements", "Quasi-linear"]

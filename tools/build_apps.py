@@ -27,8 +27,6 @@ def stage(name: str) -> Path:
     shutil.copy2(src / "app.py", dst / "app.py")
     shutil.copy2(APPS / "_common.py", dst / "_common.py")
     shutil.copytree(ROOT / "src" / "microlab", dst / "microlab", ignore=shutil.ignore_patterns("__pycache__"))
-    # Shinylive only scans the app's top-level files for imports, so declare what microlab needs.
-    (dst / "requirements.txt").write_text("\n".join(["numpy", "scipy", "matplotlib"]) + "\n", encoding="utf-8")
     return dst
 
 

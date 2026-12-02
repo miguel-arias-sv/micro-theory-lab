@@ -1,0 +1,131 @@
+# Start here {.unnumbered}
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<div class="hero">
+  <h2>Microeconomic theory you can move</h2>
+  <p>Thirteen short lessons that follow Jehle &amp; Reny's <em>Advanced Microeconomic Theory</em>.
+  Each one states the idea in plain words, works one example, and gives you a live graph:
+  drag a coefficient and watch indifference curves, cost curves or an Edgeworth box respond.
+  Under every graph the theorems are checked with numbers, so you can see the theory hold.</p>
+  <a class="btn btn-primary" href="lessons/1-consumer/02-consumer-problem.html">Try a lesson</a>
+  <a class="btn btn-outline-primary" href="why-theory.html">Why theory, now that we have AI</a>
+  <a class="btn btn-outline-secondary" href="how-to-use.html">How to use it in a course</a>
+</div>
+
+<h3>Toolkit</h3>
+<div class="card-grid">
+  <a class="lesson-card part-tools" href="lessons/0-math-toolkit/00-math-toolkit.html">
+    <div class="num">Lesson 0</div><div class="ttl">Math toolkit</div>
+    <div class="dsc">Convex sets, concave vs quasi-concave, Lagrange, the envelope theorem.</div>
+    <div class="ref">J&amp;R Appendix A1-A2</div></a>
+</div>
+
+<h3>Consumer theory</h3>
+<div class="card-grid">
+  <a class="lesson-card part-consumer" href="lessons/1-consumer/01-preferences-and-utility.html">
+    <div class="num">Lesson 1</div><div class="ttl">Preferences and utility</div>
+    <div class="dsc">Axioms, utility representation, indifference maps for five families.</div>
+    <div class="ref">J&amp;R 1.1-1.2</div></a>
+  <a class="lesson-card part-consumer" href="lessons/1-consumer/02-consumer-problem.html">
+    <div class="num">Lesson 2</div><div class="ttl">The consumer's problem</div>
+    <div class="dsc">Budget sets, tangency, corners and kinks, Marshallian demand.</div>
+    <div class="ref">J&amp;R 1.3</div></a>
+  <a class="lesson-card part-consumer" href="lessons/1-consumer/03-indirect-utility-and-expenditure.html">
+    <div class="num">Lesson 3</div><div class="ttl">Indirect utility and expenditure</div>
+    <div class="dsc">v(p, y), e(p, u), Hicksian demand, Roy and Shephard.</div>
+    <div class="ref">J&amp;R 1.4</div></a>
+  <a class="lesson-card part-consumer" href="lessons/1-consumer/04-duality-and-slutsky.html">
+    <div class="num">Lesson 4</div><div class="ttl">Duality and the Slutsky equation</div>
+    <div class="dsc">Substitution and income effects, the law of demand.</div>
+    <div class="ref">J&amp;R 1.4-1.5, 2.1</div></a>
+  <a class="lesson-card part-consumer" href="lessons/1-consumer/05-revealed-preference.html">
+    <div class="num">Lesson 5</div><div class="ttl">Revealed preference and integrability</div>
+    <div class="dsc">When can choices be explained by some utility function?</div>
+    <div class="ref">J&amp;R 2.2-2.3</div></a>
+  <a class="lesson-card part-consumer" href="lessons/1-consumer/06-uncertainty.html">
+    <div class="num">Lesson 6</div><div class="ttl">Choice under uncertainty</div>
+    <div class="dsc">Expected utility, risk aversion, certainty equivalent, risk premium.</div>
+    <div class="ref">J&amp;R 2.4</div></a>
+</div>
+
+<h3>Producer theory</h3>
+<div class="card-grid">
+  <a class="lesson-card part-producer" href="lessons/2-producer/07-production.html">
+    <div class="num">Lesson 7</div><div class="ttl">Production</div>
+    <div class="dsc">Isoquants, MRTS, returns to scale.</div>
+    <div class="ref">J&amp;R 3.1-3.2</div></a>
+  <a class="lesson-card part-producer" href="lessons/2-producer/08-cost.html">
+    <div class="num">Lesson 8</div><div class="ttl">Cost</div>
+    <div class="dsc">Cost minimisation, Shephard's lemma, short run vs long run.</div>
+    <div class="ref">J&amp;R 3.3-3.4</div></a>
+  <a class="lesson-card part-producer" href="lessons/2-producer/09-profit.html">
+    <div class="num">Lesson 9</div><div class="ttl">Profit</div>
+    <div class="dsc">Supply, input demand, Hotelling's lemma, why returns matter.</div>
+    <div class="ref">J&amp;R 3.5</div></a>
+</div>
+
+<h3>Markets and equilibrium</h3>
+<div class="card-grid">
+  <a class="lesson-card part-markets" href="lessons/3-markets/10-competitive-markets.html">
+    <div class="num">Lesson 10</div><div class="ttl">Competitive markets</div>
+    <div class="dsc">Short-run and long-run equilibrium with free entry.</div>
+    <div class="ref">J&amp;R 4.1, 4.3</div></a>
+  <a class="lesson-card part-markets" href="lessons/3-markets/11-exchange-equilibrium.html">
+    <div class="num">Lesson 11</div><div class="ttl">Exchange equilibrium</div>
+    <div class="dsc">The Edgeworth box, Walrasian equilibrium, Pareto set, core.</div>
+    <div class="ref">J&amp;R 5.1-5.2</div></a>
+  <a class="lesson-card part-markets" href="lessons/3-markets/12-computing-equilibrium-and-welfare.html">
+    <div class="num">Lesson 12</div><div class="ttl">Computing equilibrium and welfare</div>
+    <div class="dsc">Excess demand, Walras' law, multiple equilibria, welfare theorems.</div>
+    <div class="ref">J&amp;R 5.2-5.3</div></a>
+</div>
+
+<h3>Practice</h3>
+<div class="card-grid">
+  <a class="lesson-card" href="exercises/set-1-consumer.html"><div class="num">Set 1</div><div class="ttl">Consumer theory</div><div class="dsc">Six worked exercises with variations.</div></a>
+  <a class="lesson-card" href="exercises/set-2-producer.html"><div class="num">Set 2</div><div class="ttl">Producer theory</div><div class="dsc">Cost, short run, profit, a proof.</div></a>
+  <a class="lesson-card" href="exercises/set-3-equilibrium.html"><div class="num">Set 3</div><div class="ttl">General equilibrium</div><div class="dsc">Walrasian equilibrium, Pareto set, core.</div></a>
+</div>
+```
+
+:::
+
+::: {.content-visible when-format="pdf"}
+
+This is the printable edition of **micro-theory-lab**, a companion to graduate microeconomic theory that follows
+Jehle and Reny's *Advanced Microeconomic Theory* (3rd ed.) [@jehle2011]. The web edition has a live,
+adjustable graph in every lesson; here each lesson shows the same graph at its default values.
+
+| Part | Lessons |
+|---|---|
+| Toolkit | 0 Math toolkit |
+| Consumer theory | 1 Preferences and utility · 2 The consumer's problem · 3 Indirect utility and expenditure · 4 Duality and Slutsky · 5 Revealed preference · 6 Uncertainty |
+| Producer theory | 7 Production · 8 Cost · 9 Profit |
+| Markets | 10 Competitive markets · 11 Exchange equilibrium · 12 Computing equilibrium and welfare |
+| Practice | Exercise sets 1-3 (appendices) |
+
+:::
+
+## Three ways to use every lesson
+
+| | What you get | Needs |
+|---|---|---|
+| **Read and move** | The web page, with a live graph you control with sliders | A browser. Nothing to install, nothing to sign in to |
+| **Run and change the code** | A notebook per part, with the same graphs and every formula | Google Colab (a Google account) or any Jupyter |
+| **Print** | The whole book as one PDF, graphs at their default values | Nothing |
+
+Notebooks:
+[Consumer theory](https://colab.research.google.com/github/miguel-arias-sv/micro-theory-lab/blob/main/notebooks/1-consumer.ipynb) ·
+[Producer theory](https://colab.research.google.com/github/miguel-arias-sv/micro-theory-lab/blob/main/notebooks/2-producer.ipynb) ·
+[Markets](https://colab.research.google.com/github/miguel-arias-sv/micro-theory-lab/blob/main/notebooks/3-markets.ipynb)
+
+## What this is, and what it is not
+
+- **A companion, not a replacement.** The book [@jehle2011] stays the reference; every lesson cites its sections
+  and theorem numbers. The text here is a short restatement in plain words, written for this site.
+- **Checked.** Every formula lives in one small Python package, `microlab`. The graphs, the notebooks and
+  an automated test suite all use it, and the tests check the closed forms against the theorems (Roy's identity,
+  Shephard's lemma, the Slutsky equation, Hotelling's lemma, Walras' law) and against brute-force optimisation.
+- **Open.** Text under CC BY 4.0, code under MIT. Professors can fork it, change the defaults, and add lessons.

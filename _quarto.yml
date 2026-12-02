@@ -1,0 +1,86 @@
+project:
+  type: book
+  output-dir: _site
+  resources:
+    - figures/*.png
+    - notebooks/*.ipynb
+
+book:
+  title: "micro-theory-lab"
+  subtitle: "Graduate microeconomic theory you can move: show a concept, apply it, share it"
+  author: "Miguel Arias"
+  date: last-modified
+  date-format: "MMMM YYYY"
+  site-url: https://miguel-arias-sv.github.io/micro-theory-lab/
+  repo-url: https://github.com/miguel-arias-sv/micro-theory-lab
+  repo-actions: [source, issue]
+  downloads: [pdf]
+  search: true
+  sidebar:
+    style: floating
+    collapse-level: 1
+  page-footer:
+    left: "Text CC BY 4.0 · code MIT · built with Quarto and Shinylive"
+    right: "Companion to Jehle & Reny, *Advanced Microeconomic Theory*, 3rd ed."
+  chapters:
+    - index.qmd
+    - why-theory.md
+    - how-to-use.md
+    - book-map.md
+    - part: "Toolkit"
+      chapters:
+        - lessons/0-math-toolkit/00-math-toolkit.md
+    - part: "Consumer theory"
+      chapters:
+        - lessons/1-consumer/01-preferences-and-utility.md
+        - lessons/1-consumer/02-consumer-problem.md
+        - lessons/1-consumer/03-indirect-utility-and-expenditure.md
+        - lessons/1-consumer/04-duality-and-slutsky.md
+        - lessons/1-consumer/05-revealed-preference.md
+        - lessons/1-consumer/06-uncertainty.md
+    - part: "Producer theory"
+      chapters:
+        - lessons/2-producer/07-production.md
+        - lessons/2-producer/08-cost.md
+        - lessons/2-producer/09-profit.md
+    - part: "Markets and equilibrium"
+      chapters:
+        - lessons/3-markets/10-competitive-markets.md
+        - lessons/3-markets/11-exchange-equilibrium.md
+        - lessons/3-markets/12-computing-equilibrium-and-welfare.md
+  appendices:
+    - exercises/set-1-consumer.md
+    - exercises/set-2-producer.md
+    - exercises/set-3-equilibrium.md
+    - references.md
+
+bibliography: references.bib
+number-sections: false
+lang: en
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/theme.scss]
+    css: styles/extra.css
+    toc: true
+    toc-depth: 2
+    html-math-method: katex
+    code-copy: true
+    fig-align: center
+    link-external-newwindow: true
+  pdf:
+    documentclass: scrbook
+    classoption: [oneside, open=any]
+    papersize: letter
+    geometry: [margin=1in]
+    pdf-engine: lualatex
+    toc: true
+    toc-depth: 1
+    colorlinks: true
+    fig-pos: "H"
+    include-in-header:
+      text: |
+        \usepackage{float}
+        \usepackage{newunicodechar}
+        \newunicodechar{✓}{\checkmark}

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+title: "micro-theory-lab: interactive lessons for graduate microeconomic theory"
+authors:
+  - family-names: Arias
+    given-names: Miguel
+type: software
+license: MIT
+repository-code: "https://github.com/miguel-arias-sv/micro-theory-lab"
+url: "https://miguel-arias-sv.github.io/micro-theory-lab/"
+version: 0.1.0
+date-released: 2026-12-01
+keywords:
+  - microeconomics
+  - economic theory
+  - teaching
+  - shiny
+  - quarto
+references:
+  - type: book
+    title: "Advanced Microeconomic Theory"
+    authors:
+      - family-names: Jehle
+        given-names: Geoffrey A.
+      - family-names: Reny
+        given-names: Philip J.
+    edition: "3"
+    publisher:
+      name: Pearson Education
+    year: 2011

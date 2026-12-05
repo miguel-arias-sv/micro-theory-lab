@@ -13,6 +13,12 @@ book:
   date-format: "MMMM YYYY"
   site-url: https://miguel-arias-sv.github.io/micro-theory-lab/
   repo-url: https://github.com/miguel-arias-sv/micro-theory-lab
+  description: "Graduate microeconomic theory you can move: interactive graphs, lessons and exercises."
+  image: figures/social-card.png
+  image-alt: "A consumer's best affordable bundle: budget line and indifference curve"
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   repo-actions: [source, issue]
   downloads: [pdf]
   search: true

@@ -12,15 +12,15 @@ from .consumer import CobbDouglas, Leontief, Preferences, slutsky_decomposition
 from .equilibrium import CobbDouglasExchange, CompetitiveIndustry, ExchangeEconomy
 from .producer import CobbDouglasTech
 
-INK = "#1f2937"
-MUTED = "#6b7280"
-GRID = "#e5e7eb"
-BLUE = "#2563eb"
-ORANGE = "#ea580c"
-GREEN = "#16a34a"
-PURPLE = "#7c3aed"
+INK = "#211a1a"
+MUTED = "#625856"
+GRID = "#e6dcd9"
+ACCENT = "#8d1216"  # portfolio palette red
+ORANGE = "#d9861f"
+GREEN = "#2f7d6d"
+PURPLE = "#4f5d75"
 RED = "#dc2626"
-FILL = "#dbeafe"
+FILL = "#f6e3df"
 
 plt.rcParams.update(
     {
@@ -55,7 +55,7 @@ def _pt(ax, x, y, color, label=None, size=46, zorder=5):
     ax.scatter([x], [y], s=size, color=color, zorder=zorder, edgecolor="white", linewidth=1.2, label=label)
 
 
-def draw_indifference(ax, prefs: Preferences, u, xmax, ymax, color=BLUE, lw=1.8, ls="-", label=None, origin=None):
+def draw_indifference(ax, prefs: Preferences, u, xmax, ymax, color=ACCENT, lw=1.8, ls="-", label=None, origin=None):
     """Draw the indifference curve u(x) = u. With origin=(E1, E2) it is drawn for consumer 2 of an Edgeworth box."""
     if isinstance(prefs, Leontief):
         kx, ky = u / prefs.a, u / prefs.b
@@ -84,7 +84,7 @@ def plot_segment_test(a=0.6, b=0.6, xa=(1.0, 4.0), xb=(4.0, 1.0)):
     low = np.full_like(t, min(fa, fb))
     fig, ax = _fig()
     ax.fill_between(t, low, vals, where=vals >= low, color=FILL, alpha=0.7, lw=0)
-    ax.plot(t, vals, color=BLUE, lw=2.2, label=r"$f(t\,x^a+(1-t)\,x^b)$")
+    ax.plot(t, vals, color=ACCENT, lw=2.2, label=r"$f(t\,x^a+(1-t)\,x^b)$")
     ax.plot(t, chord, color=ORANGE, lw=1.6, ls="--", label=r"chord $t f(x^a)+(1-t) f(x^b)$")
     ax.plot(t, low, color=PURPLE, lw=1.6, ls=":", label=r"$\min\{f(x^a), f(x^b)\}$")
     concave = bool(np.all(vals >= chord - 1e-9))
@@ -105,7 +105,7 @@ def plot_indifference_map(prefs: Preferences, n=6, xmax=10.0):
     fig, ax = _fig(size=(5.6, 5.0))
     levels = np.linspace(0.15, 0.85, n)
     ref = prefs.utility(levels * xmax, levels * xmax)
-    cmap = plt.get_cmap("Blues")
+    cmap = plt.get_cmap("Reds")
     for i, u in enumerate(np.atleast_1d(ref)):
         draw_indifference(ax, prefs, u, xmax, xmax, color=cmap(0.35 + 0.6 * i / max(n - 1, 1)))
     ax.plot([0, xmax], [0, xmax], color=GRID, lw=1, ls="--")
@@ -126,9 +126,9 @@ def plot_consumer_choice(prefs: Preferences, p1=1.0, p2=1.0, y=10.0):
     ax.fill_between([0, y / p1], [y / p2, 0], color=FILL, alpha=0.8, lw=0, label="budget set")
     ax.plot([0, y / p1], [y / p2, 0], color=INK, lw=1.6, label=f"budget: {p1:.2g}·x1 + {p2:.2g}·x2 = {y:.3g}")
     for scale, alpha in [(0.6, 0.35), (1.35, 0.35)]:
-        draw_indifference(ax, prefs, u * scale, xmax, ymax, color=BLUE, lw=1.1, ls="--")
+        draw_indifference(ax, prefs, u * scale, xmax, ymax, color=ACCENT, lw=1.1, ls="--")
         ax.lines[-1].set_alpha(alpha)
-    draw_indifference(ax, prefs, u, xmax, ymax, color=BLUE, lw=2.2, label=f"indifference curve, u = {float(u):.3g}")
+    draw_indifference(ax, prefs, u, xmax, ymax, color=ACCENT, lw=2.2, label=f"indifference curve, u = {float(u):.3g}")
     _pt(ax, x1, x2, ORANGE, label=f"x* = ({float(x1):.3g}, {float(x2):.3g})", size=70)
     ax.set_xlim(0, xmax)
     ax.set_ylim(0, ymax)
@@ -148,7 +148,7 @@ def plot_demand_curves(prefs: Preferences, p1=1.0, p2=1.0, y=10.0):
     ee = np.array([prefs.expenditure(q, p2, u) for q in grid])
     x1 = prefs.marshallian(p1, p2, y)[0]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2), constrained_layout=True)
-    a1.plot(xm, grid, color=BLUE, lw=2.2, label="Marshallian $x_1(p, y)$  (income fixed)")
+    a1.plot(xm, grid, color=ACCENT, lw=2.2, label="Marshallian $x_1(p, y)$  (income fixed)")
     a1.plot(xh, grid, color=ORANGE, lw=2.2, ls="--", label="Hicksian $x_1^h(p, u)$  (utility fixed)")
     _pt(a1, x1, p1, INK, size=60)
     a1.set_xlabel("quantity of good 1")
@@ -177,8 +177,8 @@ def plot_slutsky(prefs: Preferences, p1_old=1.0, p1_new=2.0, p2=1.0, y=10.0):
     ax.plot([0, y / p1_old], [y / p2, 0], color=MUTED, lw=1.4, label=f"old budget (p1 = {p1_old:.2g})")
     ax.plot([0, y / p1_new], [y / p2, 0], color=INK, lw=1.8, label=f"new budget (p1 = {p1_new:.2g})")
     ax.plot([0, m / p1_new], [m / p2, 0], color=ORANGE, lw=1.4, ls="--", label=f"compensated budget, income {m:.3g}")
-    draw_indifference(ax, prefs, d["u_old"], xmax, ymax, color=BLUE, lw=2.0, label="old utility")
-    draw_indifference(ax, prefs, d["u_new"], xmax, ymax, color=BLUE, lw=1.4, ls=":", label="new utility")
+    draw_indifference(ax, prefs, d["u_old"], xmax, ymax, color=ACCENT, lw=2.0, label="old utility")
+    draw_indifference(ax, prefs, d["u_new"], xmax, ymax, color=ACCENT, lw=1.4, ls=":", label="new utility")
     _pt(ax, xa, ya, MUTED, label="A: before")
     _pt(ax, xc, yc, ORANGE, label="B: compensated (Hicksian)")
     _pt(ax, xn, yn, INK, label="C: after (Marshallian)")
@@ -203,10 +203,10 @@ def plot_warp(p_a=(1.0, 2.0), x_a=(6.0, 2.0), p_b=(2.0, 1.0), x_b=(2.0, 6.0)):
     r = revealed_preference_check(p_a, x_a, p_b, x_b)
     ma, mb = np.dot(p_a, x_a), np.dot(p_b, x_b)
     fig, ax = _fig(size=(5.8, 5.0))
-    for p, m, c, lab in [(p_a, ma, BLUE, "A"), (p_b, mb, ORANGE, "B")]:
+    for p, m, c, lab in [(p_a, ma, ACCENT, "A"), (p_b, mb, ORANGE, "B")]:
         ax.plot([0, m / p[0]], [m / p[1], 0], color=c, lw=1.8, label=f"budget when {lab} was chosen")
         ax.fill_between([0, m / p[0]], [m / p[1], 0], color=c, alpha=0.08, lw=0)
-    _pt(ax, *x_a, BLUE, label="A", size=70)
+    _pt(ax, *x_a, ACCENT, label="A", size=70)
     _pt(ax, *x_b, ORANGE, label="B", size=70)
     lim = 1.1 * max(ma / p_a[0], mb / p_b[0], ma / p_a[1], mb / p_b[1])
     ax.set_xlim(0, lim)
@@ -226,12 +226,12 @@ def plot_risk(util, outcomes=(20.0, 80.0), probs=(0.5, 0.5)):
     lo, hi = min(outcomes), max(outcomes)
     w = np.linspace(max(lo * 0.5, 1e-3), hi * 1.1, 400)
     fig, ax = _fig(size=(6.2, 4.6))
-    ax.plot(w, util.u(w), color=BLUE, lw=2.2, label="utility of wealth u(w)")
+    ax.plot(w, util.u(w), color=ACCENT, lw=2.2, label="utility of wealth u(w)")
     ax.plot([lo, hi], util.u(np.array([lo, hi])), color=MUTED, lw=1.2, ls="--", label="chord between the outcomes")
     ev, eu, ce = s["expected value"], s["expected utility"], s["certainty equivalent"]
     _pt(ax, ev, eu, ORANGE, label=f"lottery: E[w] = {ev:.3g}, E[u] = {eu:.3g}")
     _pt(ax, ce, eu, PURPLE, label=f"certainty equivalent = {ce:.3g}")
-    ax.hlines(eu, ce, ev, color=RED, lw=3, label=f"risk premium = {s['risk premium']:.3g}")
+    ax.hlines(eu, ce, ev, color=GREEN, lw=3, label=f"risk premium = {s['risk premium']:.3g}")
     ax.set_xlabel("wealth w")
     ax.set_ylabel("u(w)")
     ax.set_title(f"Expected utility with {util.name} utility")
@@ -249,7 +249,7 @@ def plot_isoquants(tech: CobbDouglasTech, w1=1.0, w2=1.0, y=4.0):
     fig, ax = _fig(size=(5.8, 5.0))
     xs = np.linspace(lim * 1e-3, lim * 1.5, 500)
     for k, alpha in [(0.5, 0.45), (1.0, 1.0), (2.0, 0.45)]:
-        ax.plot(xs, tech.x2_on_isoquant(k * y, xs), color=BLUE, lw=2.2 if k == 1 else 1.2, alpha=alpha, label=f"isoquant y = {k * y:.3g}")
+        ax.plot(xs, tech.x2_on_isoquant(k * y, xs), color=ACCENT, lw=2.2 if k == 1 else 1.2, alpha=alpha, label=f"isoquant y = {k * y:.3g}")
     ax.plot([0, c / w1], [c / w2, 0], color=ORANGE, lw=1.6, ls="--", label=f"isocost, total cost {c:.3g}")
     _pt(ax, x1, x2, INK, label=f"cost-minimising inputs ({x1:.3g}, {x2:.3g})", size=60)
     ax.set_xlim(0, lim)
@@ -366,9 +366,9 @@ def plot_edgeworth(econ: CobbDouglasExchange, show_core=True):
     # Budget line through the endowment, slope -p1/p2.
     xs = np.linspace(0, E1, 2)
     ax.plot(xs, e12 - p * (xs - e11), color=ORANGE, lw=1.6, label=f"budget line, p1/p2 = {p:.3g}")
-    draw_indifference(ax, u1, u1.utility(e11, e12), E1, E2, color=BLUE, lw=1.0, ls=":")
+    draw_indifference(ax, u1, u1.utility(e11, e12), E1, E2, color=ACCENT, lw=1.0, ls=":")
     draw_indifference(ax, u2, u2.utility(e21, e22), E1, E2, color=PURPLE, lw=1.0, ls=":", origin=(E1, E2))
-    draw_indifference(ax, u1, u1.utility(x11, x12), E1, E2, color=BLUE, lw=2.0, label="consumer 1")
+    draw_indifference(ax, u1, u1.utility(x11, x12), E1, E2, color=ACCENT, lw=2.0, label="consumer 1")
     draw_indifference(ax, u2, u2.utility(x21, x22), E1, E2, color=PURPLE, lw=2.0, label="consumer 2", origin=(E1, E2))
     _pt(ax, e11, e12, INK, label=f"endowment ({e11:.3g}, {e12:.3g})", size=60)
     _pt(ax, x11, x12, ORANGE, label=f"equilibrium ({x11:.3g}, {x12:.3g})", size=80)
@@ -376,7 +376,7 @@ def plot_edgeworth(econ: CobbDouglasExchange, show_core=True):
     ax.set_ylim(0, E2)
     # No forced aspect: Shiny may first render into a zero-width box, which collapses an equal-aspect axes.
     ax.grid(False)
-    ax.text(0.01 * E1, 0.02 * E2, "O¹", ha="left", va="bottom", color=BLUE, fontweight="bold")
+    ax.text(0.01 * E1, 0.02 * E2, "O¹", ha="left", va="bottom", color=ACCENT, fontweight="bold")
     ax.text(E1, E2, " O²", ha="left", va="bottom", color=PURPLE, fontweight="bold")
     ax.set_xlabel("good 1 for consumer 1 (consumer 2 measures from O², top right)")
     ax.set_ylabel("good 2 for consumer 1")
@@ -392,7 +392,7 @@ def plot_excess_demand(econ: ExchangeEconomy, lo=0.05, hi=20.0):
     roots = econ.equilibria(lo, hi)
     fig, ax = _fig(size=(6.4, 4.4))
     ax.axhline(0, color=MUTED, lw=1)
-    ax.plot(ps, z, color=BLUE, lw=2.2, label="excess demand for good 1, $z_1(p_1, 1)$")
+    ax.plot(ps, z, color=ACCENT, lw=2.2, label="excess demand for good 1, $z_1(p_1, 1)$")
     for r in roots:
         _pt(ax, r, 0, ORANGE, size=70)
         ax.annotate(f"p1 = {r:.3g}", (r, 0), textcoords="offset points", xytext=(4, 10), color=ORANGE, fontsize=9)
@@ -423,7 +423,7 @@ def plot_industry(ind: CompetitiveIndustry, n=10):
     a1.set_title(f"One firm: short-run profit {prof:+.3g}")
     a1.legend(loc="upper left", fontsize=8.5)
     Q = np.linspace(0, ind.d0, 300)
-    a2.plot(Q, (ind.d0 - Q) / ind.d1, color=BLUE, lw=2.2, label="market demand")
+    a2.plot(Q, (ind.d0 - Q) / ind.d1, color=ACCENT, lw=2.2, label="market demand")
     a2.plot(Q, 2 * ind.k * Q / n, color=INK, lw=1.8, label=f"short-run supply, n = {n}")
     a2.axhline(p_lr, color=GREEN, lw=1.6, ls=":", label=f"long-run supply (free entry): n* = {ind.lr_firms():.3g}")
     _pt(a2, float(ind.demand(p_sr)), p_sr, ORANGE, size=60)

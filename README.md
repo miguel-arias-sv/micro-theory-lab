@@ -1,3 +1,5 @@
+<p><img src="figures/maple-leaf.svg" width="56" alt=""></p>
+
 # micro-theory-lab
 
 **Graduate microeconomic theory you can move.** Thirteen short lessons that follow Jehle and Reny,

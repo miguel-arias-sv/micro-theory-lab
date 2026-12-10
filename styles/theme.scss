@@ -1,11 +1,12 @@
 /*-- scss:defaults --*/
-$primary: #2563eb;
-$secondary: #6b7280;
+// Palette: #8d1216 (red), #ac4d36 (rust), #821119 (deep red)
+$primary: #8d1216;
+$secondary: #625856;
 $success: #16a34a;
 $warning: #ea580c;
-$info: #7c3aed;
-$body-color: #1f2937;
-$link-color: #2563eb;
+$info: #ac4d36;
+$body-color: #211a1a;
+$link-color: #8d1216;
 $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 $headings-font-weight: 700;
 $border-radius: 0.6rem;
@@ -15,11 +16,11 @@ $border-radius: 0.6rem;
   padding: 2.2rem 1.6rem;
   margin: 0 0 1.8rem 0;
   border-radius: 1rem;
-  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 55%, #fff7ed 100%);
-  border: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #faf6f4 0%, #f8ebe8 100%);
+  border: 1px solid #e6dcd9;
 }
 .hero h2 { margin-top: 0; border-bottom: none; font-size: 1.7rem; }
-.hero p { font-size: 1.08rem; color: #374151; max-width: 46rem; }
+.hero p { font-size: 1.08rem; color: #3d3433; max-width: 46rem; }
 .hero .btn { margin: .25rem .35rem .25rem 0; }
 
 .card-grid {
@@ -31,7 +32,7 @@ $border-radius: 0.6rem;
 .lesson-card {
   display: block;
   padding: 1rem 1.1rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e6dcd9;
   border-radius: .8rem;
   background: #fff;
   color: inherit;
@@ -40,15 +41,15 @@ $border-radius: 0.6rem;
 }
 .lesson-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, .12);
-  border-color: #93c5fd;
+  box-shadow: 0 6px 18px rgba(141, 18, 22, .14);
+  border-color: #d9a091;
   color: inherit;
 }
-.lesson-card .num { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: #2563eb; text-transform: uppercase; }
+.lesson-card .num { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: #8d1216; text-transform: uppercase; }
 .lesson-card .ttl { font-weight: 700; font-size: 1.02rem; margin: .15rem 0 .35rem 0; }
 .lesson-card .dsc { font-size: .88rem; color: #4b5563; }
 .lesson-card .ref { font-size: .78rem; color: #6b7280; margin-top: .45rem; }
-.part-consumer .num { color: #2563eb; }
-.part-producer .num { color: #ea580c; }
-.part-markets .num { color: #16a34a; }
-.part-tools .num { color: #7c3aed; }
+.part-consumer .num { color: #8d1216; }
+.part-producer .num { color: #ac4d36; }
+.part-markets .num { color: #2f7d6d; }
+.part-tools .num { color: #625856; }

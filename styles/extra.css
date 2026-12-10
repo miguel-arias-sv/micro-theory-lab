@@ -17,17 +17,20 @@ iframe.app.tall { height: 900px; }
 .lesson-meta {
   font-size: .9rem;
   color: #6b7280;
-  border-left: 3px solid #2563eb;
+  border-left: 3px solid #8d1216;
   padding-left: .7rem;
   margin-bottom: 1.2rem;
 }
 
 /* Solutions folded by default */
 details.solution {
-  border: 1px solid #ddd6fe;
-  background: #faf5ff;
+  border: 1px solid #e8c9c1;
+  background: #fbf3f1;
   border-radius: .6rem;
   padding: .5rem .9rem;
   margin: .8rem 0 1.4rem 0;
 }
-details.solution > summary { cursor: pointer; font-weight: 600; color: #6d28d9; }
+details.solution > summary { cursor: pointer; font-weight: 600; color: #821119; }
+
+/* Maple leaf in the sidebar: keep it small */
+.sidebar-logo { max-width: 52px; }

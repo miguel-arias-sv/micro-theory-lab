@@ -11,10 +11,13 @@ FAMILIES = ["Cobb-Douglas", "CES", "Perfect substitutes", "Perfect complements",
 
 CSS = """
 body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-.lede { color: #4b5563; margin-bottom: .6rem; }
-.note { color: #6b7280; font-size: .85em; }
-.bslib-sidebar-layout > .sidebar { background: #f8fafc; }
-.irs--shiny .irs-bar { background: #2563eb; border-color: #2563eb; }
+.lede { color: #625856; margin-bottom: .6rem; }
+.note { color: #625856; font-size: .85em; }
+.bslib-sidebar-layout > .sidebar { background: #faf6f4; }
+.irs--shiny .irs-bar { background: #8d1216; border-color: #8d1216; }
+.irs--shiny .irs-single, .irs--shiny .irs-from, .irs--shiny .irs-to { background: #8d1216; }
+a { color: #8d1216; }
+:root { --bs-primary: #8d1216; --bs-primary-rgb: 141, 18, 22; }
 """
 
 

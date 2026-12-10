@@ -19,11 +19,14 @@ book:
   open-graph: true
   twitter-card:
     card-style: summary_large_image
+  favicon: figures/maple-leaf.svg
   repo-actions: [source, issue]
   downloads: [pdf]
   search: true
   sidebar:
     style: floating
+    logo: figures/maple-leaf.svg
+    logo-alt: ""
     collapse-level: 1
   page-footer:
     left: "Text CC BY 4.0 · code MIT · built with Quarto and Shinylive"

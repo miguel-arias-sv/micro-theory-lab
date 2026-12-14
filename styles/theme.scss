@@ -11,45 +11,17 @@ $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, 
 $headings-font-weight: 700;
 $border-radius: 0.6rem;
 
-/*-- scss:rules --*/
-.hero {
-  padding: 2.2rem 1.6rem;
-  margin: 0 0 1.8rem 0;
-  border-radius: 1rem;
-  background: linear-gradient(135deg, #faf6f4 0%, #f8ebe8 100%);
-  border: 1px solid #e6dcd9;
-}
-.hero h2 { margin-top: 0; border-bottom: none; font-size: 1.7rem; }
-.hero p { font-size: 1.08rem; color: #3d3433; max-width: 46rem; }
-.hero .btn { margin: .25rem .35rem .25rem 0; }
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1rem;
-  margin: 1rem 0 2rem 0;
-}
-.lesson-card {
-  display: block;
-  padding: 1rem 1.1rem;
-  border: 1px solid #e6dcd9;
-  border-radius: .8rem;
-  background: #fff;
-  color: inherit;
-  text-decoration: none;
-  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
-}
-.lesson-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(141, 18, 22, .14);
-  border-color: #d9a091;
-  color: inherit;
-}
-.lesson-card .num { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: #8d1216; text-transform: uppercase; }
-.lesson-card .ttl { font-weight: 700; font-size: 1.02rem; margin: .15rem 0 .35rem 0; }
-.lesson-card .dsc { font-size: .88rem; color: #4b5563; }
-.lesson-card .ref { font-size: .78rem; color: #6b7280; margin-top: .45rem; }
-.part-consumer .num { color: #8d1216; }
-.part-producer .num { color: #ac4d36; }
-.part-markets .num { color: #2f7d6d; }
-.part-tools .num { color: #625856; }
+// Colours used by rules.scss (the dark versions are in theme-dark.scss)
+$mtl-hero-from: #faf6f4;
+$mtl-hero-to: #f8ebe8;
+$mtl-hero-text: #3d3433;
+$mtl-line: #e6dcd9;
+$mtl-card: #fff;
+$mtl-card-hover: #d9a091;
+$mtl-card-shadow: 0 6px 18px rgba(141, 18, 22, .14);
+$mtl-dsc: #4b5563;
+$mtl-ref: #6b7280;
+$mtl-part-consumer: #8d1216;
+$mtl-part-producer: #ac4d36;
+$mtl-part-markets: #2f7d6d;
+$mtl-part-tools: #625856;

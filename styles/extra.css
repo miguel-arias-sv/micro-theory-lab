@@ -34,3 +34,12 @@ details.solution > summary { cursor: pointer; font-weight: 600; color: #821119; 
 
 /* Maple leaf in the sidebar: keep it small */
 .sidebar-logo { max-width: 52px; }
+
+/* Dark theme (the switch next to the search box, or the system setting).
+   Graphs and apps are drawn on white, so they stay on a light card that is easy to read. */
+body.quarto-dark iframe.app { border-color: #3a3130; box-shadow: none; }
+body.quarto-dark .quarto-figure img,
+body.quarto-dark figure img:not(.sidebar-logo) { background: #fff; border-radius: 8px; padding: 6px; }
+body.quarto-dark .lesson-meta { color: #b4a9a6; border-left-color: #f0948a; }
+body.quarto-dark details.solution { border-color: #4a3431; background: #2a1c1a; }
+body.quarto-dark details.solution > summary { color: #f0948a; }

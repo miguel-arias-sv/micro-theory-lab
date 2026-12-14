@@ -70,7 +70,9 @@ lang: en
 format:
   html:
     theme:
-      light: [cosmo, styles/theme.scss]
+      light: [cosmo, styles/theme.scss, styles/rules.scss]
+      dark: [darkly, styles/theme-dark.scss, styles/rules.scss]
+    respect-user-color-scheme: true
     css: styles/extra.css
     toc: true
     toc-depth: 2
